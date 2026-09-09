@@ -1,0 +1,5 @@
+{
+  "name": "WordPress SEO Content Generator",
+  "description": "Automatically generates SEO-optimized content for WordPress products from a category URL using Gemini AI.",
+  "requestFramePermissions": []
+}
