@@ -194,6 +194,7 @@ function tirooj_ai_seo_save_draft( $request ) {
         'ID'           => $product_id,
         'post_title'   => sanitize_text_field( $content['title'] ),
         'post_content' => wp_kses_post( $content['longDescription'] ),
+        'post_excerpt' => wp_kses_post( $content['shortDescription'] ?? '' ),
         'post_status'  => 'draft' // Save as draft / pending
     );
     wp_update_post( $post_data );
