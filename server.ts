@@ -5,17 +5,27 @@ import fetch from "node-fetch";
 import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
-import { setGlobalDispatcher, Agent } from "undici";
+import { setGlobalDispatcher, Agent, EnvHttpProxyAgent } from "undici";
 
 dotenv.config();
 
 // Configure Undici global dispatcher to prevent HeadersTimeoutError (default 30s)
+// while preserving the runtime HTTP/HTTPS proxy configuration used for managed API keys.
+const hasProxyEnv = Boolean(
+  process.env.HTTPS_PROXY ||
+    process.env.https_proxy ||
+    process.env.HTTP_PROXY ||
+    process.env.http_proxy
+);
+
+const timeoutOptions = {
+  headersTimeout: 300_000, // 5 minutes
+  bodyTimeout: 300_000,
+  connectTimeout: 60_000,
+};
+
 setGlobalDispatcher(
-  new Agent({
-    headersTimeout: 300_000, // 5 minutes
-    bodyTimeout: 300_000,
-    connectTimeout: 60_000,
-  })
+  hasProxyEnv ? new EnvHttpProxyAgent(timeoutOptions) : new Agent(timeoutOptions)
 );
 
 function getGeminiApiKey(): string {

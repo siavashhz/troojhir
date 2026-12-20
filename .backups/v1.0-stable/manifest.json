@@ -1,0 +1,6 @@
+{
+  "version": "v1.0-stable",
+  "savedAt": "2026-12-20T13:25:00Z",
+  "archive": ".backups/v1.0-stable/snapshot.tar.gz",
+  "notes": "Working stable checkpoint before future upgrades: 10-part Persian SEO structure (~800-900 words), exact #dc143c boxed inline style with letter-spacing: -1.5px, 2-part short description, 4 FAQs, Tiroojh closing box, zero half-spaces, structured JSON Gemini output, quota/RPM fallback handling, and EnvHttpProxyAgent fix for managed Gemini API keys."
+}
