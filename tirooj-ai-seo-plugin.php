@@ -184,17 +184,49 @@ function tirooj_ai_seo_generate_content( $request ) {
     return rest_ensure_response( json_decode($raw_text, true) );
 }
 
+function tirooj_ai_seo_allowed_html() {
+    $allowed = wp_kses_allowed_html( 'post' );
+    $svg_common = array(
+        'fill'            => true,
+        'stroke'          => true,
+        'stroke-width'    => true,
+        'stroke-linecap'  => true,
+        'stroke-linejoin' => true,
+        'opacity'         => true,
+    );
+    $allowed['svg'] = array_merge(
+        $svg_common,
+        array(
+            'xmlns'   => true,
+            'width'   => true,
+            'height'  => true,
+            'viewbox' => true,
+            'style'   => true,
+            'class'   => true,
+        )
+    );
+    $allowed['path']     = array_merge( $svg_common, array( 'd' => true ) );
+    $allowed['circle']   = array_merge( $svg_common, array( 'cx' => true, 'cy' => true, 'r' => true ) );
+    $allowed['rect']     = array_merge( $svg_common, array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true ) );
+    $allowed['line']     = array_merge( $svg_common, array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true ) );
+    $allowed['polyline'] = array_merge( $svg_common, array( 'points' => true ) );
+    $allowed['polygon']  = array_merge( $svg_common, array( 'points' => true ) );
+    $allowed['g']        = $svg_common;
+    return $allowed;
+}
+
 function tirooj_ai_seo_save_draft( $request ) {
     $params = $request->get_json_params();
     $product_id = $params['productId'];
     $content = $params['content'];
+    $allowed_html = tirooj_ai_seo_allowed_html();
 
-    // Update product title and description
+    // Update product title, long description (preserving inline SVG icons), and short description
     $post_data = array(
         'ID'           => $product_id,
         'post_title'   => sanitize_text_field( $content['title'] ),
-        'post_content' => wp_kses_post( $content['longDescription'] ),
-        'post_excerpt' => wp_kses_post( $content['shortDescription'] ?? '' ),
+        'post_content' => wp_kses( $content['longDescription'], $allowed_html ),
+        'post_excerpt' => wp_kses( $content['shortDescription'] ?? '', $allowed_html ),
         'post_status'  => 'draft' // Save as draft / pending
     );
     wp_update_post( $post_data );

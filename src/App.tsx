@@ -67,93 +67,22 @@ export default function App() {
   const [wpStatus, setWpStatus] = useState<{ loading: boolean; success?: boolean; user?: string; error?: string }>({
     loading: false
   });
-  const defaultBoxedStructure = `<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <p style="line-height: 1.9; margin-top: 0; margin-bottom: 12px;"><strong>[کلمه کلیدی اصلی]</strong> [پاراگراف اول با شروع مستقیم از کلمه کلیدی اصلی + ۲ کلمه کلیدی فرعی اولویت دار]</p>
-  <p style="line-height: 1.9; margin-bottom: 0;">[پاراگراف دوم کوتاه در ۱ تا ۲ جمله]</p>
+  const defaultBoxedStructure = `<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 14px 12px; margin: 14px 0; background-color: #ffffff;">
+  <p style="line-height: 1.9; margin: 0 0 12px 0;"><strong>[کلمه کلیدی اصلی]</strong> [پاراگراف اول با شروع مستقیم از کلمه کلیدی اصلی + ۲ کلمه کلیدی فرعی اولویت دار]</p>
+  <p style="line-height: 1.9; margin: 0;">[پاراگراف دوم کوتاه در ۱ تا ۲ جمله]</p>
 </div>
 
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">خواص و ویژگی های [کلمه کلیدی فرعی]</h2>
-  <ul style="margin: 0; padding-right: 20px; line-height: 1.9;">
-    <li>[خاصیت ۱]</li>
-    <li>[خاصیت ۲]</li>
-    <li>[خاصیت ۳]</li>
-    <li>[خاصیت ۴]</li>
-    <li>[خاصیت ۵]</li>
-    <li>[خاصیت ۶]</li>
-    <li>[خاصیت ۷]</li>
-    <li>[خاصیت ۸]</li>
-  </ul>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">نتایج استفاده از [کلمه کلیدی فرعی]</h2>
-  <ul style="margin: 0; padding-right: 20px; line-height: 1.9;">
-    <li>[نتیجه ۱]</li>
-    <li>[نتیجه ۲]</li>
-    <li>[نتیجه ۳]</li>
-    <li>[نتیجه ۴]</li>
-    <li>[نتیجه ۵]</li>
-  </ul>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">نظرات کاربران و خریداران [کلمه کلیدی فرعی]</h2>
-  <ul style="margin: 0; padding-right: 20px; line-height: 1.9;">
-    <li>[فقط متن نظر واقعی خریدار ۱ بدون نام و شهر و گفت]</li>
-    <li>[فقط متن نظر واقعی خریدار ۲ بدون نام و شهر و گفت]</li>
-    <li>[فقط متن نظر واقعی خریدار ۳ بدون نام و شهر و گفت]</li>
-    <li>[فقط متن نظر واقعی خریدار ۴ بدون نام و شهر و گفت]</li>
-  </ul>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">مواد تشکیل دهنده [کلمه کلیدی فرعی]</h2>
-  <ul style="margin: 0; padding-right: 20px; line-height: 1.9;">
-    <li><strong>[ماده موثره ۱]:</strong> [توضیح کوتاه و تخصصی به زبان ساده]</li>
-    <li><strong>[ماده موثره ۲]:</strong> [توضیح کوتاه و تخصصی به زبان ساده]</li>
-    <li><strong>[ماده موثره ۳]:</strong> [توضیح کوتاه و تخصصی به زبان ساده]</li>
-    <li><strong>[ماده موثره ۴]:</strong> [توضیح کوتاه و تخصصی به زبان ساده]</li>
-  </ul>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">نحوه استفاده از [کلمه کلیدی فرعی]</h2>
-  <p style="margin: 0; line-height: 1.9;">[دستورالعمل دقیق، کوتاه و کاربردی نحوه مصرف]</p>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 14px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">زمان استفاده و ناحیه قابل استفاده</h2>
-  <ul style="margin: 0; padding-right: 20px; line-height: 1.9;">
-    <li><strong>زمان استفاده:</strong> [صبح و شب / روزانه / ...]</li>
-    <li><strong>ناحیه قابل استفاده:</strong> [صورت و گردن (به جز دور چشم) / ...]</li>
-  </ul>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 16px; font-size: 18px; border-bottom: 1px solid #f5c2cc; padding-bottom: 8px;">برخی از سوالات شما قبل از خرید [کلمه کلیدی فرعی]</h2>
-  <div style="background-color: #fff8f9; border: 1px solid #f5c2cc; border-right: 4px solid #dc143c; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;">
-    <h3 style="color: #222222; margin-top: 0; margin-bottom: 6px; font-size: 15px;">[سوال ۱ با کلمه کلیدی فرعی؟]</h3>
-    <p style="margin: 0; line-height: 1.85;">[پاسخ کوتاه و شفاف]</p>
-  </div>
-  <div style="background-color: #fff8f9; border: 1px solid #f5c2cc; border-right: 4px solid #dc143c; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;">
-    <h3 style="color: #222222; margin-top: 0; margin-bottom: 6px; font-size: 15px;">[سوال ۲ با کلمه کلیدی فرعی؟]</h3>
-    <p style="margin: 0; line-height: 1.85;">[پاسخ کوتاه و شفاف]</p>
-  </div>
-  <div style="background-color: #fff8f9; border: 1px solid #f5c2cc; border-right: 4px solid #dc143c; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;">
-    <h3 style="color: #222222; margin-top: 0; margin-bottom: 6px; font-size: 15px;">[سوال ۳؟]</h3>
-    <p style="margin: 0; line-height: 1.85;">[پاسخ کوتاه و شفاف]</p>
-  </div>
-  <div style="background-color: #fff8f9; border: 1px solid #f5c2cc; border-right: 4px solid #dc143c; border-radius: 10px; padding: 14px 16px; margin-bottom: 0;">
-    <h3 style="color: #222222; margin-top: 0; margin-bottom: 6px; font-size: 15px;">[سوال ۴؟]</h3>
-    <p style="margin: 0; line-height: 1.85;">[پاسخ کوتاه و شفاف]</p>
-  </div>
-</div>
-
-<div style="border: 1.5px solid #dc143c; border-radius: 14px; padding: 10px 8px; margin: 12px 0; background-color: #ffffff; letter-spacing: -1.5px;">
-  <h2 style="color: #dc143c; margin-top: 0; margin-bottom: 12px; font-size: 18px; border-bottom: 2px solid #dc143c; padding-bottom: 8px;">خرید [نام محصول] با قیمت عالی از فروشگاه لوازم آرایشی تیروژ</h2>
-  <p style="margin: 0; line-height: 1.9;">[پاراگراف جمع بندی نهایی، تاکید روی برندینگ فروشگاه لوازم آرایش تیروژ، ثبت سفارش آنلاین و تضمین اورجینال بودن تمامی محصولات تیروژ]</p>
-</div>`;
+<!-- ۰۱ . شناسنامه سریع: ۴ کارت رسپانسیو با آیکون SVG (نوع، رنگ/بافت، جلوه/عملکرد، مناسب برای) -->
+<!-- ۰۲ . مناسب شما؟: ۵ کارت سازگاری با پوست/مو (مناسب / با احتیاط / مناسب نیست) + توضیح تخصصی -->
+<!-- ۰۳ . جلوه و عملکرد: ۴ کارت ۲×۲ با نوار مقایسه ۳ قسمتی (رنگ روی پوست، جلوه، ماندگاری، سنگینی) -->
+<!-- ۰۴ . خواص و ویژگی ها (۸ تا ۱۰ مورد) و نتایج استفاده (۵ تا ۶ مورد) -->
+<!-- نظرات کاربران و خریداران [کلمه کلیدی فرعی] (۴ نظر واقعی بدون نام) -->
+<!-- ۰۵ . ترکیبات و حساسیت: خلاصه فرمول + ۴ کارت ترکیبات کلیدی با تیک سبز + کادر هشدار حساسیت + مدت دوام محصول -->
+<!-- ۰۶ . روش استفاده: توضیح کوتاه + ۵ کارت مرحله به مرحله با شماره و آیکون SVG -->
+<!-- ۰۷ . جای آن در روتین: ۵ کارت ترتیب روتین آرایشی یا پوستی با برجسته سازی «همین محصول» -->
+<!-- زمان استفاده و ناحیه قابل استفاده -->
+<!-- ۰۸ . پرسش های پرتکرار: ۱۰ سوال و جواب کامل و تخصصی قبل از خرید -->
+<!-- خرید [نام محصول] با قیمت عالی از فروشگاه لوازم آرایشی تیروژ -->`;
 
   const [structure, setStructure] = useState(defaultBoxedStructure);
   const [products, setProducts] = useState<Product[]>([]);
@@ -813,12 +742,36 @@ export default function App() {
                           </div>
                         </div>
 
-                        <div className="p-3 bg-neutral-50 rounded-xl">
-                          <span className="text-[10px] uppercase tracking-wider text-neutral-400 font-bold block mb-1">توضیحات متا (Meta Description)</span>
-                          <p className="text-xs text-neutral-600 italic">{product.result.metaDescription}</p>
+                        <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-200/70">
+                          <div className="flex items-center justify-between gap-2 mb-1.5">
+                            <span className="text-[10px] uppercase tracking-wider text-neutral-500 font-bold">
+                              توضیحات متا (Meta Description)
+                            </span>
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={cn(
+                                  "text-[10px] font-bold px-2 py-0.5 rounded-full",
+                                  product.result.metaDescription.length <= 154
+                                    ? "bg-emerald-100 text-emerald-700"
+                                    : "bg-red-100 text-red-700"
+                                )}
+                              >
+                                {product.result.metaDescription.length} / 154 کاراکتر
+                              </span>
+                              <button
+                                onClick={() => copyToClipboard(product.result?.metaDescription || "", idx + 20000)}
+                                className="text-[11px] text-neutral-600 hover:text-neutral-900 font-medium flex items-center gap-1"
+                                title="کپی توضیحات متا"
+                              >
+                                <Copy className="w-3 h-3" />
+                                {copiedIndex === idx + 20000 ? "کپی شد" : "کپی"}
+                              </button>
+                            </div>
+                          </div>
+                          <p className="text-xs text-neutral-700 leading-relaxed">{product.result.metaDescription}</p>
                         </div>
 
-                        <div className="max-h-[420px] overflow-y-auto pr-2 custom-scrollbar">
+                        <div className="max-h-[620px] overflow-y-auto pr-2 custom-scrollbar">
                           <span className="text-[10px] uppercase tracking-wider text-neutral-400 font-bold block mb-2">توضیحات اصلی (Long Description)</span>
                           <div
                             className="markdown-body text-sm"
